@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mapa de Parqueaderos Disponibles</h2>
+<div id="map" style="height: 500px;"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script>
+    var map = L.map('map').setView([4.60971, -74.08175], 13); // Coordenadas de Bogotá
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+    // Los marcadores de parqueaderos se agregarán dinámicamente
+    fetch('/parqueaderos/api/lista/')
+      .then(response => response.json())
+      .then(data => {
+        data.forEach(function(parqueadero) {
+          L.marker([parqueadero.latitud, parqueadero.longitud])
+            .addTo(map)
+            .bindPopup(`<b>${parqueadero.nombre}</b><br>Cupos disponibles: ${parqueadero.cupos_disponibles}`);
+        });
+      });
+</script>
+{% endblock %}

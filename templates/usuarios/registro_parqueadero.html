@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4 mt-4">
+      <h2 class="mb-4 text-center" style="color: var(--vianapp-blue);">Registro Parqueadero</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="mb-3">
+          <label for="id_username" class="form-label">Usuario</label>
+          {{ form.username }}
+          {{ form.username.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_email" class="form-label">Correo electrónico</label>
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_nombre" class="form-label">Nombre del parqueadero</label>
+          {{ form.nombre }}
+          {{ form.nombre.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_cedula_propietario" class="form-label">Cédula del propietario</label>
+          {{ form.cedula_propietario }}
+          {{ form.cedula_propietario.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_nombre_responsable" class="form-label">Nombre del responsable</label>
+          {{ form.nombre_responsable }}
+          {{ form.nombre_responsable.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_telefono" class="form-label">Teléfono</label>
+          {{ form.telefono }}
+          {{ form.telefono.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_correo" class="form-label">Correo de contacto</label>
+          {{ form.correo }}
+          {{ form.correo.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_direccion" class="form-label">Dirección</label>
+          {{ form.direccion }}
+          {{ form.direccion.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_ciudad" class="form-label">Ciudad</label>
+          {{ form.ciudad }}
+          {{ form.ciudad.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_barrio" class="form-label">Barrio</label>
+          {{ form.barrio }}
+          {{ form.barrio.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_cupos_disponibles" class="form-label">Cupos disponibles</label>
+          {{ form.cupos_disponibles }}
+          {{ form.cupos_disponibles.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_horario" class="form-label">Horario</label>
+          {{ form.horario }}
+          {{ form.horario.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_tarifa_hora" class="form-label">Tarifa por hora</label>
+          {{ form.tarifa_hora }}
+          {{ form.tarifa_hora.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_latitud" class="form-label">Latitud</label>
+          {{ form.latitud }}
+          {{ form.latitud.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_longitud" class="form-label">Longitud</label>
+          {{ form.longitud }}
+          {{ form.longitud.errors }}
+        </div>
+        <div class="mb-3 text-muted small">Puedes obtener la latitud y longitud desde <a href="https://www.google.com/maps" target="_blank">Google Maps</a>.</div>
+        <div class="mb-3">
+          <label for="id_password1" class="form-label">Contraseña</label>
+          {{ form.password1 }}
+          {{ form.password1.errors }}
+        </div>
+        <div class="mb-3">
+          <label for="id_password2" class="form-label">Confirmar contraseña</label>
+          {{ form.password2 }}
+          {{ form.password2.errors }}
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-3">Registrarse</button>
+      </form>
+    </div>
+  </div>
+</div>
+<footer class="mt-5 pt-4 pb-3 w-100 position-fixed bottom-0 start-0" style="background: linear-gradient(90deg, #1A4DB3 60%, #3A7BFF 100%); color: #fff; border-radius: 24px 24px 0 0; left:0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <h5 class="fw-bold">Sobre Nosotros</h5>
+                <p style="color: #eaf1fb;">VianApp es una plataforma colombiana dedicada a conectar conductores con parqueaderos privados de manera fácil, rápida y segura. Nuestra misión es hacer tu experiencia de parqueo más inteligente y eficiente.</p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="fw-bold">Contáctanos</h5>
+                <ul class="list-unstyled" style="color: #eaf1fb;">
+                    <li><i class="bi bi-envelope-at"></i> contacto@vianapp.com</li>
+                    <li><i class="bi bi-telephone"></i> +57 300 123 4567</li>
+                    <li><i class="bi bi-geo-alt"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-3" style="color: #eaf1fb; font-size: 0.95em;">
+            &copy; 2025 VianApp. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+{% endblock %}

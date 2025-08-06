@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mt-5">
+    <img src="/static/logo_vianapp.svg" alt="Logo VianApp" style="width:120px; margin-bottom: 24px;">
+    <h1 class="display-3" style="font-weight: bold; color: var(--vianapp-blue);">VianApp</h1>
+    <p class="lead" style="color: #1A4DB3; font-weight: 500;">PARQUEA INTELIGENTE, CONÉCTATE CON VIANAPP</p>
+    <div class="mt-4">
+        <a href="/usuarios/login/" class="btn btn-primary btn-lg mx-2">Iniciar sesión</a>
+        <a href="/usuarios/registro/cliente/" class="btn btn-outline-success btn-lg mx-2">Registrarse como Cliente</a>
+        <a href="/usuarios/registro/parqueadero/" class="btn btn-outline-info btn-lg mx-2">Registrarse como Parqueadero</a>
+        <a href="/usuarios/registro/administrador/" class="btn btn-outline-dark btn-lg mx-2">Registrarse como Administrador</a>
+        <a href="/usuarios/logout/" class="btn btn-danger btn-lg mx-2">Cerrar sesión</a>
+    </div>
+</div>
+
+<footer class="mt-5 pt-4 pb-3 w-100 position-fixed bottom-0 start-0" style="background: linear-gradient(90deg, #1A4DB3 60%, #3A7BFF 100%); color: #fff; border-radius: 24px 24px 0 0; left:0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-3 mb-md-0">
+                <h5 class="fw-bold">Sobre Nosotros</h5>
+                <p style="color: #eaf1fb;">VianApp es una plataforma colombiana dedicada a conectar conductores con parqueaderos privados de manera fácil, rápida y segura. Nuestra misión es hacer tu experiencia de parqueo más inteligente y eficiente.</p>
+            </div>
+            <div class="col-md-6">
+                <h5 class="fw-bold">Contáctanos</h5>
+                <ul class="list-unstyled" style="color: #eaf1fb;">
+                    <li><i class="bi bi-envelope-at"></i> contacto@vianapp.com</li>
+                    <li><i class="bi bi-telephone"></i> +57 300 123 4567</li>
+                    <li><i class="bi bi-geo-alt"></i> Bogotá, Colombia</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-3" style="color: #eaf1fb; font-size: 0.95em;">
+            &copy; 2025 VianApp. Todos los derechos reservados.
+        </div>
+    </div>
+</footer>
+{% endblock %}
